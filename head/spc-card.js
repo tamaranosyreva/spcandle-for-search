@@ -297,3 +297,95 @@ if (document.readyState === 'loading') {
 } else {
   spcInit();
 }
+
+// ============================================================
+// ЗНАЧКИ НАГРАД НА ФОТО ТОВАРА (каталог + карточка товара)
+// Добавлено 03.12.2026: BeautyInsider «Лучшее 2026» — крем «Карелия» 45 мл и 250 мл.
+// Чтобы добавить товар — допишите его uid (число из адреса /tproduct/<rec>-<uid>-...) в AWARDS.
+// Чтобы убрать значок — удалите строку. Картинки лежат рядом: head/img/.
+// ============================================================
+(function () {
+  if (window.__spcAwards) return;
+  var IMG_BASE = 'https://tamaranosyreva.github.io/spcandle-for-search/head/img/';
+  var BI2026 = { src: IMG_BASE + 'beautyinsider-2026.png', alt: 'Beauty Insider — Лучшее 2026' };
+  var AWARDS = {
+    '195904659052': BI2026, // Крем для рук Карелия, 45 мл (тюбик)
+    '974000370931': BI2026  // Крем для рук Карелия, 250 мл (бутылка)
+  };
+  window.__spcAwards = AWARDS;
+
+  var css = '' +
+    '.spc-award{position:absolute;z-index:5;pointer-events:none;display:block;height:auto;margin:0;padding:0;border:0;}' +
+    '.spc-award_card{top:8px;left:8px;width:30%;max-width:84px;min-width:46px;}' +
+    '.spc-award_page{top:16px;left:16px;width:22%;max-width:120px;min-width:64px;}' +
+    '@media (max-width:640px){.spc-award_card{top:6px;left:6px;}.spc-award_page{top:12px;left:12px;}}';
+  var st = document.createElement('style');
+  st.id = 'spc-awards-css';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  function makeImg(a, mod) {
+    var img = document.createElement('img');
+    img.className = 'spc-award ' + mod;
+    img.src = a.src;
+    img.alt = a.alt;
+    img.setAttribute('loading', 'lazy');
+    img.setAttribute('decoding', 'async');
+    return img;
+  }
+
+  // Карточки в каталоге (и блоки «похожие товары» на страницах)
+  function cards() {
+    var sel = Object.keys(AWARDS).map(function (u) {
+      return '.js-product[data-product-uid="' + u + '"]';
+    }).join(',');
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) {
+      var card = list[i];
+      var wrap = card.querySelector('.t-catalog__card__imgwrapper, .t-store__card__imgwrapper');
+      if (!wrap || wrap.querySelector('.spc-award')) continue;
+      if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+      wrap.appendChild(makeImg(AWARDS[card.getAttribute('data-product-uid')], 'spc-award_card'));
+    }
+  }
+
+  // Галерея на странице товара /tproduct/<rec>-<uid>-...
+  function page() {
+    var m = location.pathname.match(/\/tproduct\/\d+-(\d+)/);
+    var uid = m ? m[1] : null;
+    var gal = document.querySelectorAll('.t-catalog__prod-popup__slider .t-slds__main, .t-store__prod-popup__slider .t-slds__main');
+    for (var i = 0; i < gal.length; i++) {
+      var g = gal[i];
+      var old = g.querySelector('.spc-award_page');
+      var a = uid && AWARDS[uid];
+      if (old && (!a || old.getAttribute('data-uid') !== uid)) { old.parentNode.removeChild(old); old = null; }
+      if (!a || old) continue;
+      if (getComputedStyle(g).position === 'static') g.style.position = 'relative';
+      var img = makeImg(a, 'spc-award_page');
+      img.setAttribute('data-uid', uid);
+      img.removeAttribute('loading');
+      g.appendChild(img);
+    }
+  }
+
+  var queued = false;
+  function run() {
+    queued = false;
+    try { cards(); page(); } catch (e) {}
+  }
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    (window.requestAnimationFrame || setTimeout)(run);
+  }
+
+  function start() {
+    run();
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener('popstate', schedule);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
