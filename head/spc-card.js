@@ -316,9 +316,10 @@ if (document.readyState === 'loading') {
 
   var css = '' +
     '.spc-award{position:absolute;z-index:5;pointer-events:none;display:block;height:auto;margin:0;padding:0;border:0;}' +
-    '.spc-award_card{top:8px;left:8px;width:30%;max-width:84px;min-width:46px;}' +
-    '.spc-award_page{top:16px;left:16px;width:22%;max-width:120px;min-width:64px;}' +
-    '@media (max-width:640px){.spc-award_card{top:6px;left:6px;}.spc-award_page{top:12px;left:12px;}}';
+    '.spc-award_card{top:8px;right:8px;width:30%;max-width:84px;min-width:46px;}' +
+    '.spc-award_card.spc-award_under-mark{top:66px;}' +
+    '.spc-award_page{top:16px;right:16px;width:22%;max-width:120px;min-width:64px;}' +
+    '@media (max-width:640px){.spc-award_card{top:6px;right:6px;}.spc-award_card.spc-award_under-mark{top:62px;}.spc-award_page{top:12px;right:12px;}}';
   var st = document.createElement('style');
   st.id = 'spc-awards-css';
   st.textContent = css;
@@ -345,7 +346,9 @@ if (document.readyState === 'loading') {
       var wrap = card.querySelector('.t-catalog__card__imgwrapper, .t-store__card__imgwrapper');
       if (!wrap || wrap.querySelector('.spc-award')) continue;
       if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
-      wrap.appendChild(makeImg(AWARDS[card.getAttribute('data-product-uid')], 'spc-award_card'));
+      // справа сверху Тильда ставит метку скидки — если она есть, значок опускается под неё
+      var mod = card.querySelector('.t-catalog__card__mark-wrapper, .t-store__card__mark-wrapper') ? 'spc-award_card spc-award_under-mark' : 'spc-award_card';
+      wrap.appendChild(makeImg(AWARDS[card.getAttribute('data-product-uid')], mod));
     }
   }
 
