@@ -344,13 +344,6 @@
   "u": "/catalog/aromaticheskie-svechi/tproduct/2175581711-423544752353-svecha-morskaya-sol-i-orhideya-100-g"
  },
  {
-  "n": "Диффузор Пихта/ Пачули, 50 мл",
-  "d": "Диффузор для дома",
-  "i": "https://static.tildacdn.com/stor3138-6138-4762-a330-326432386264/01460c2b45dff41a74ccea9ffad38eac.png",
-  "p": "1 600 р.",
-  "u": "/catalog/aromadiffuzor/tproduct/2175582301-304048486331-diffuzor-pihta-pachuli-50-ml"
- },
- {
   "n": "Свеча Исландия, 100 г",
   "d": "Свеча из соевого воска",
   "i": "https://static.tildacdn.com/stor3133-3461-4536-b365-363130303261/446ed8bd9ed613558ebdc53d289f821a.webp",
@@ -385,13 +378,6 @@
   "p": "4 500 р.",
   "po": "4 800 р.",
   "u": "/sets/tproduct/2160356071-462013235642-big-kit-bolshoi-nabor"
- },
- {
-  "n": "Набор Candle Trio I Пихта и пачули, Пусть сбудется, Уд и молоко",
-  "d": "Набор из 3 свечей 50 гр",
-  "i": "https://static.tildacdn.com/stor3335-3332-4031-a465-626463663666/631e863229f1f31f3206544f80b92108.webp",
-  "p": "2 500 р.",
-  "u": "/sets/tproduct/2160356071-248736773603-nabor-candle-trio-i-pihta-i-pachuli-pust"
  },
  {
   "n": "Набор Candle Trio I Исландия, Карелия, Кашемир",
@@ -798,6 +784,14 @@
   "u": "/catalog/aromadiffuzor/tproduct/2175582301-809116238681-diffuzor-budapesht-50-ml"
  },
  {
+  "n": "Свеча без запаха PUR [PY:R], 220 г",
+  "d": "Свеча без запаха",
+  "i": "https://static.tildacdn.com/stor3634-6561-4462-b632-373463653461/60632811.jpg",
+  "p": "1 600 р.",
+  "po": "2 000 р.",
+  "u": "/catalog/starye-aromaty/tproduct/4587085801-889970378691-svecha-bez-zapaha-pur-pyr-220-g"
+ },
+ {
   "n": "Диффузор Тыквенный флан, 100 мл",
   "d": "Диффузор для дома",
   "i": "https://static.tildacdn.com/stor3330-3935-4436-b865-323831323032/f1bc9a5f5020b0cd5aecc29d8159fec7.webp",
@@ -892,14 +886,6 @@
   "p": "1 760 р.",
   "po": "2 200 р.",
   "u": "/catalog/aromadiffuzor/tproduct/2175582301-247561397941-diffuzor-slivareven-100-ml"
- },
- {
-  "n": "Свеча Тыквенный флан, 220 г",
-  "d": "Свеча из соевого воска",
-  "i": "https://static.tildacdn.com/stor3136-3738-4564-b231-323338323534/99413db8c4cb18fa22ed74f0290ee66d.webp",
-  "p": "1 600 р.",
-  "po": "2 000 р.",
-  "u": "/catalog/aromaticheskie-svechi/tproduct/2175581711-871291739311-svecha-tikvennii-flan-220-g"
  },
  {
   "n": "Диффузор Тиковое Дерево, 100 мл",
@@ -1217,6 +1203,14 @@
   "u": "/catalog/starye-aromaty/tproduct/4587085801-710655968862-svecha-yablochnii-tart-220-g"
  },
  {
+  "n": "Диффузор Уд и молоко, 100 мл",
+  "d": "Диффузор для дома",
+  "i": "https://static.tildacdn.com/stor6437-3936-4530-b562-373733303533/be3b928e65bcbf59d3de727abfe79bbf.jpg",
+  "p": "1 760 р.",
+  "po": "2 200 р.",
+  "u": "/catalog/aromadiffuzor/tproduct/2175582301-306347127462-diffuzor-ud-i-moloko-100-ml"
+ },
+ {
   "n": "Свеча Кожа/ Сандал, 100 г",
   "d": "Свеча из соевого воска",
   "i": "https://static.tildacdn.com/stor3466-3632-4066-a638-646463363433/f1c2d40b6d9fa8cfee2344c51381a964.webp",
@@ -1519,13 +1513,6 @@
   "p": "5 460 р.",
   "po": "7 800 р.",
   "u": "/catalog/uhod/tproduct/2175583121-494143438503-zhidkoe-milo-dlya-ruk-chernii-muskus-i-a"
- },
- {
-  "n": "Крем для рук Исландия, 45 мл",
-  "d": "Крем для рук",
-  "i": "https://static.tildacdn.com/stor6561-3234-4430-b238-346261626565/13561f34a61726a62dac849e4ab6dd78.webp",
-  "p": "950 р.",
-  "u": "/catalog/uhod/tproduct/2175583121-540902031412-krem-dlya-ruk-islandiya-45-ml"
  },
  {
   "n": "Крем для рук Исландия, 250 мл",
